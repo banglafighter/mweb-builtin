@@ -40,15 +40,9 @@ class HTMLToPDF:
             "-m",
             "playwright",
             "install",
-        ]
-
-        if platform.system() == "Linux":
-            command.append("--with-deps")
-
-        command.extend([
             "--only-shell",
             "chromium",
-        ])
+        ]
 
         process = await asyncio.create_subprocess_exec(
             *command,
